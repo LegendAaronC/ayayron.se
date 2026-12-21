@@ -1,7 +1,7 @@
-import './App.css'
+import css from './App.css?inline';
 
 function App() {
-
+  console.log(css);
   return (
     <>
       <h1>ayayron.se</h1>
