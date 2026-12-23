@@ -1,4 +1,4 @@
-/* i made this file so i can host this on my server */
+/* skapade denna fil för att kunna hosta sidan på min server */
 import { join } from "node:path";
 const root = join(process.cwd(), "dist");
 Bun.serve({
