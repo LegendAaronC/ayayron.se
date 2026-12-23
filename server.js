@@ -1,3 +1,4 @@
+/* i made this file so i can host this on my server */
 import { join } from "node:path";
 const root = join(process.cwd(), "dist");
 Bun.serve({
@@ -12,4 +13,4 @@ Bun.serve({
     return new Response(file);
   },
 });
-console.log("Serving dist on http://localhost:3000");
+console.log("hosting aaron website on port 3000")
