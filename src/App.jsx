@@ -106,10 +106,40 @@ const CustomCursor = () => {
 };
 
 function App() {
+  const pfpRef = useRef(null);
+
+  useEffect(() => {
+    const pfp = pfpRef.current;
+    if (!pfp) return;
+
+    const center = { x: 0, y: 0 };
+    const updateCenter = () => {
+      const bounds = pfp.getBoundingClientRect();
+      center.x = bounds.left + bounds.width / 2;
+      center.y = bounds.top + bounds.height / 2;
+    };
+    const pointPfp = event => {
+      const x = Math.max(-1, Math.min(1, (event.clientX - center.x) / (window.innerWidth / 2)));
+      const y = Math.max(-1, Math.min(1, (event.clientY - center.y) / (window.innerHeight / 2)));
+      pfp.style.transform = `perspective(500px) rotateY(${x * 16}deg) rotateX(${-y * 14}deg) rotateZ(${x * 8}deg) translate(${x * 14}px, ${y * 14}px)`;
+    };
+
+    updateCenter();
+    pfp.style.transition = 'transform 180ms ease-out';
+    document.addEventListener('pointermove', pointPfp);
+    document.addEventListener('pointerdown', pointPfp);
+    window.addEventListener('resize', updateCenter);
+    return () => {
+      document.removeEventListener('pointermove', pointPfp);
+      document.removeEventListener('pointerdown', pointPfp);
+      window.removeEventListener('resize', updateCenter);
+    };
+  }, []);
+
   return (
     <>
       <CustomCursor/>
-      <img src={Pfp} alt="Profile"/>
+      <img ref={pfpRef} src={Pfp} alt="Profile"/>
       <h1>Aaron</h1>
       <p>Skapar många saker på min dator. Det är mig förklarad lätt.</p>
       <p>Några projekt jag har gjort:</p>
