@@ -141,7 +141,7 @@ function App() {
       <CustomCursor/>
       <img ref={pfpRef} src={Pfp} alt="Profile"/>
       <h1>Aaron</h1>
-      <p>Skapar många saker på min dator. Det är mig förklarad lätt.</p>
+      <p>Skapar många saker på min dator.</p>
       <p>Några projekt jag har gjort:</p>
       <button onClick={() => {window.open("https://duocheater.com")}}>DuoCheater</button>
       <button onClick={() => {window.open("https://iamadumbass.com")}}>iamadumbass.com</button>
