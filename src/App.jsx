@@ -105,13 +105,19 @@ const CustomCursor = () => {
   );
 };
 
+function setyearfooter() {
+  const footer = document.getElementById('footer');
+  if (footer) {
+    const year = new Date().getFullYear();
+    footer.textContent = 'Copyright © ' + year + ' Aaron - All Rights Reserved';
+  }
+}
+
 function App() {
   const pfpRef = useRef(null);
-
   useEffect(() => {
     const pfp = pfpRef.current;
     if (!pfp) return;
-
     const center = { x: 0, y: 0 };
     const updateCenter = () => {
       const bounds = pfp.getBoundingClientRect();
@@ -123,7 +129,6 @@ function App() {
       const y = Math.max(-1, Math.min(1, (event.clientY - center.y) / (window.innerHeight / 2)));
       pfp.style.transform = `perspective(500px) rotateY(${x * 16}deg) rotateX(${-y * 14}deg) rotateZ(${x * 8}deg) translate(${x * 14}px, ${y * 14}px)`;
     };
-
     updateCenter();
     pfp.style.transition = 'transform 180ms ease-out';
     document.addEventListener('pointermove', pointPfp);
@@ -135,7 +140,7 @@ function App() {
       window.removeEventListener('resize', updateCenter);
     };
   }, []);
-
+  setyearfooter();
   return (
     <>
       <CustomCursor/>
@@ -145,8 +150,9 @@ function App() {
       <p>Några projekt jag har gjort:</p>
       <button onClick={() => {window.open("https://duocheater.com")}}>DuoCheater</button>
       <button onClick={() => {window.open("https://iamadumbass.com")}}>iamadumbass.com</button>
+      <button onClick={() => {window.location.href="mailto:mail@aaronsstuff.com"}}>Kontakta mig!</button>
       <footer style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-        <span>Copyright © 2026 Aaron - All Rights Reserved</span>
+        <span id="footer">Copyright &copy; 2026 Aaron - All Rights Reserved</span>
         <span aria-hidden="true">|</span>
         <a href="https://github.com/LegendAaronC" target="_blank" rel="noopener noreferrer" aria-label="Aaron's GitHub" style={{ color: 'inherit', display: 'inline-flex', alignItems: 'center' }}>
           <FaGithub size={18} />
